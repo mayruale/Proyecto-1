@@ -1,0 +1,270 @@
+# Recuperatorio Primer Parcial – Backend – Práctica
+
+Estamos terminando de desarrollar un sistema para la gestión de usuarios y 
+su acceso al establecimiento de un gimnasio.
+
+Los requerimientos del cliente fueron:
+
+> “Queremos que el usuario pueda acceder a las instalaciones del gimnasio, pero antes debemos validar si tiene las cuotas al día”.
+
+---
+
+# Preparativos
+
+1. Crear una carpeta con el siguiente nombre:
+
+text
+Recuperatorio_1er_Parcial_Backend_Apellido_Nombre
+
+
+Reemplazar Apellido_Nombre por el apellido y nombre del estudiante.
+
+2. Dentro de la carpeta, inicializar un nuevo paquete de Node.js.
+
+El paquete debe llamarse:
+
+text
+Recuperatorio_1er_Parcial_Backend_Apellido_Nombre
+
+
+Reemplazar Apellido_Nombre por el apellido y nombre del estudiante.
+
+3. Dentro de la carpeta del proyecto, crear una carpeta llamada:
+
+text
+controller
+
+
+4. Descargar el archivo controller.js del aula virtual y copiarlo dentro de la carpeta controller.
+
+5. Cambiar el nombre del archivo por:
+
+text
+RecuperatorioApellidoController.js
+
+
+Reemplazar Apellido por el apellido del estudiante.
+
+---
+
+# 1. Servidor
+
+Crear un archivo llamado:
+
+text
+recuperatorioServer.js
+
+
+En este archivo se deberá implementar un servidor.
+
+## 1.a
+
+El servidor debe estar realizado con Express.
+
+## 1.b
+
+El servidor debe correr:
+
+* En el puerto 3008.
+* En localhost.
+
+El puerto debe estar almacenado en una constante llamada:
+
+javascript
+RECUPERATORIO_PUERTO
+
+
+La dirección IP de localhost debe estar almacenada en una constante llamada:
+
+javascript
+RECUPERATORIO_HOST
+
+
+## 1.c
+
+Instalar el paquete nodemon como dependencia de desarrollo.
+
+## 1.d
+
+Cuando se inicialice el servidor, se debe mostrar en la consola el siguiente mensaje:
+
+text
+Servidor de recuperatorio - localhost: http://HOST:PUERTO
+
+
+Se deben reemplazar HOST y PUERTO por los valores correspondientes.
+
+## 1.e
+
+En la ruta inicial:
+
+text
+/
+
+
+Se debe visualizar mediante el navegador el siguiente mensaje:
+
+text
+Bienvenidos al servidor del Recuperatorio del Primer Parcial de Apellido y Nombre
+
+
+Reemplazar Apellido y Nombre por los datos del estudiante.
+
+---
+
+# 2. Recursos
+
+Crear dentro del proyecto una carpeta llamada:
+
+text
+recursos
+
+
+Dentro de esta carpeta, crear un archivo que contenga un objeto de JavaScript que se utilizará posteriormente.
+
+Para crear el objeto se deben cumplir las siguientes consignas:
+
+* El objeto debe contener un array con cinco elementos.
+* Se debe asignar un nombre al objeto.
+* Se debe asignar un nombre al array.
+* Cada elemento del array debe ser un objeto.
+* Cada objeto debe tener seis propiedades en total.
+
+Las propiedades obligatorias son:
+
+javascript
+id
+
+
+Tipo de dato: number.
+
+javascript
+nombre
+
+
+Tipo de dato: string.
+
+javascript
+debeCuota
+
+
+Tipo de dato: boolean.
+
+javascript
+cantidad_cuotas_atrasadas
+
+
+Tipo de dato: number.
+
+Además, cada objeto debe contener otras dos propiedades a elección.
+
+Finalmente:
+
+* Exportar el objeto desde el archivo de recursos.
+* Importar el objeto en el archivo recuperatorioServer.js.
+
+---
+
+# 3. Controller
+
+Dentro del archivo del controller se encuentra el método:
+
+javascript
+validarCuotaAlDia()
+
+
+Este método recibe un elemento como parámetro.
+
+## 3.a
+
+Modificar el método validarCuotaAlDia() para que muestre la cantidad de cuotas atrasadas dentro del mensaje de error.
+
+## 3.b
+
+Crear un segundo método llamado:
+
+javascript
+habilitarIngreso()
+
+
+Este método debe recibir una respuesta como parámetro.
+
+## 3.c
+
+Dentro del método habilitarIngreso(), implementar un setTimeout para simular un retraso de seis segundos.
+
+## 3.d
+
+Teniendo en cuenta el requerimiento:
+
+> “Queremos que el usuario pueda acceder a las instalaciones del gimnasio, pero antes debemos validar si tiene las cuotas al día”.
+
+Implementar un mecanismo para que la función habilitarIngreso() no sea invocada hasta recibir la respuesta de validarCuotaAlDia().
+
+## 3.e
+
+Mover la implementación realizada en el punto 3.d a una función.
+
+Exportar esta función para poder utilizarla desde otro lugar del proyecto.
+
+---
+
+# 4. Rutas GET
+
+En el archivo recuperatorioServer.js, crear tres rutas para acceder a los datos del archivo creado en el punto 2.
+
+## 4.a
+
+Realizar un método GET que devuelva todos los objetos del array.
+
+## 4.b
+
+Realizar un método GET que reciba el valor de debeCuota mediante un parámetro de URL.
+
+El método debe devolver los elementos que coincidan con el valor recibido:
+
+text
+true
+
+
+o:
+
+text
+false
+
+
+La ruta debe permitir obtener:
+
+* Todos los usuarios que tienen la cuota al día.
+* Todos los usuarios que deben cuotas.
+
+En caso de que ningún elemento coincida con el valor recibido, se debe informar:
+
+* Un mensaje de error.
+* El código de estado HTTP correspondiente.
+
+## 4.c
+
+Realizar un método GET que reciba mediante un parámetro de URL el id de un usuario.
+
+Este método GET debe ejecutar la función realizada y exportada en el punto 3.e.
+
+---
+
+# 5. Pruebas con Rest Client
+
+Crear un archivo llamado:
+
+text
+testRecuperatorio.http
+
+
+Dentro de este archivo, probar los tres métodos GET realizados en el punto 4 utilizando la extensión REST Client de Visual Studio Code.
+
+---
+
+# Modificación final
+
+El método validarCuotaAlDia() demora demasiado tiempo en responder.
+
+Realizar los ajustes necesarios para que responda en un segundo.

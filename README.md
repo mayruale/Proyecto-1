@@ -1,2 +1,2 @@
 # Proyecto-1
-Aca hay cosas interesantes 
+Aca esta la practica para el recuperatorio
