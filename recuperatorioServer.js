@@ -56,6 +56,14 @@ app.get(`/alumnos/deudores/:debeCuota`, (req,res)=>{
     /*C) Un GET para la URL PARAM, un id del usuario. 
      Este GET debe ejecutar el metodo realizado en el punto 3 e.*/
 
+app.get(`/alumnos/:id`, (req,res)=>{
+    const idAlumno=req.params.id
+    const alumnoEncontrado=alumnos.lista_alumnos.filter((alumno)=>{
+        return alumno.id===idAlumno
+    })
+    return res.status(200)
+})
+
 app.listen(RECUPERATORIO_PUERTO, RECUPERATORIO_HOST, ()=>{
     console.log(`servidor corriendo en http://${RECUPERATORIO_HOST}:${RECUPERATORIO_PUERTO}`)  
 })
