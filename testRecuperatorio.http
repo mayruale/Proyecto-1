@@ -1,0 +1,14 @@
+# Punto 4.a: obtiene todos los alumnos del array.
+GET http://127.0.0.1:3008/lista_alumnos
+
+###
+
+# Punto 4.b: filtra alumnos por debeCuota.
+# Usar true para deudores o false para alumnos con la cuota al dia.
+GET http://127.0.0.1:3008/alumnos/deudores/true
+
+###
+
+# Punto 4.c: busca un alumno por ID y ejecuta gestionarIngreso.
+# El ID 2 corresponde a un alumno con la cuota al dia.
+GET http://127.0.0.1:3008/alumnos/2

@@ -1,3 +1,4 @@
+const { json } = require('express')
 const alumnos=require('../recursos/recursos') 
 
 function validarCuotaAlDia(elemento){
@@ -9,7 +10,8 @@ function validarCuotaAlDia(elemento){
             } else{
                 reject(`Error!! ${elemento.nombre} tiene ${elemento.cantidad_cuotas_atrasadas} cuotas pendientes`)
             }
-        }, 8000)
+        // Punto 5: la validacion debe responder en 1 segundo (1000 ms).
+        }, 1000)
     })
 }
 
@@ -37,7 +39,10 @@ return validarCuotaAlDia(elemento)
     return respuesta
 })
 .catch((error)=>{
-    console.log(error)
+    throw error
 }) 
 }
-gestionarIngreso(alumnos.lista_alumnos[4])
+//Para probar gestionaringreso
+// gestionarIngreso(alumnos.lista_alumnos[4])
+
+module.exports=gestionarIngreso

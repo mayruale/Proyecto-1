@@ -1,5 +1,6 @@
 const express= require(`express`)
 const alumnos = require("./recursos/recursos")
+const gestioIngreso=require("./controller/controller")
 const app= express()
 
 const RECUPERATORIO_PUERTO=3008
@@ -57,11 +58,22 @@ app.get(`/alumnos/deudores/:debeCuota`, (req,res)=>{
      Este GET debe ejecutar el metodo realizado en el punto 3 e.*/
 
 app.get(`/alumnos/:id`, (req,res)=>{
-    const idAlumno=req.params.id
-    const alumnoEncontrado=alumnos.lista_alumnos.filter((alumno)=>{
+    const idAlumno=parseInt(req.params.id)
+
+    const alumnoEncontrado=alumnos.lista_alumnos.find((alumno)=>{
         return alumno.id===idAlumno
     })
-    return res.status(200)
+
+    if(alumnoEncontrado === undefined){
+        return res.status(404).json("No se encontraron alumnos que coincidan con el id recibido")
+    }
+    gestioIngreso(alumnoEncontrado)
+    .then((respuesta)=>{
+        return res.status(200).json(respuesta)
+    })
+    .catch((error)=>{
+        return res.status(403).json(error)
+    })
 })
 
 app.listen(RECUPERATORIO_PUERTO, RECUPERATORIO_HOST, ()=>{
